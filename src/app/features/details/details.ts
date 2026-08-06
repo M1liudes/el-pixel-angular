@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Housing } from '../../services/housing';
 import { IHousingLocation } from '../../models/housing-location';
@@ -13,6 +13,7 @@ import { ReactiveFormsModule, FormGroup, FormControl } from '@angular/forms';
 export class Details {
     route: ActivatedRoute = inject(ActivatedRoute);
     housingService = inject(Housing);
+    changeDetectorRef = inject(ChangeDetectorRef);
     housingLocation: IHousingLocation | undefined;
     applyForm = new FormGroup({
         firstName: new FormControl(''),
@@ -29,8 +30,15 @@ export class Details {
     }
 
     constructor() {
-        const housingLocationId = Number(this.route.snapshot.params['id']);
-        this.housingLocation =
-            this.housingService.getHousingLocationById(housingLocationId);
+        const housingLocationId = parseInt(
+            this.route.snapshot.params['id'],
+            10,
+        );
+        this.housingService
+            .getHousingLocationById(housingLocationId)
+            .then((housingLocation) => {
+                this.housingLocation = housingLocation;
+                this.changeDetectorRef.markForCheck();
+            });
     }
 }
