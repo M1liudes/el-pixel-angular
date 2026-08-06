@@ -36,7 +36,7 @@
 
 | Категория         | Технология                                                       |
 | ----------------- | ---------------------------------------------------------------- |
-| **Frontend**      | Angular 19, TypeScript, CSS                                      |
+| **Frontend**      | Angular 21, TypeScript, CSS                                      |
 | **Архитектура**   | Standalone Components, Signals (`input()`), Dependency Injection |
 | **Маршрутизация** | Angular Router с параметризованными путями                       |
 | **Данные**        | `fetch` API, JSON Server (mock backend)                          |
@@ -53,7 +53,6 @@
 │   ├── 📄 favicon.ico        # 🌐 Иконка сайта
 │   ├── 📄 location-pin.png   # 📍 Иконка локации
 │   └── 📄 logo.svg           # 🏷️ Логотип приложения
-│
 ├── 📁 src/
 │   ├── 📁 app/
 │   │   ├── 📁 features/
@@ -71,7 +70,6 @@
 │   ├── 📄 main.server.ts                # 🚀 Точка входа (server)
 │   ├── 📄 server.ts                     # 🖥️ Express SSR сервер
 │   └── 📄 index.html                    # 📃 Главный HTML
-│
 ├── 📄 db.json                # 🗄️ Моковая база данных
 ├── 📄 angular.json           # ⚙️ Конфиг Angular CLI
 ├── 📄 eslint.config.js       # 🔍 Конфиг ESLint
