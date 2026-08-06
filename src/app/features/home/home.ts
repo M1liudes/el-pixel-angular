@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ChangeDetectorRef } from '@angular/core';
 import { HousingLocation } from '../housing-location/housing-location';
 import { IHousingLocation } from '../../models/housing-location';
 import { Housing } from '../../services/housing';
@@ -6,26 +6,36 @@ import { Housing } from '../../services/housing';
 @Component({
     selector: 'app-home',
     imports: [HousingLocation],
-    template: `
-        <section>
-            <form>
-                <input type="text" placeholder="Filter by city" />
-                <button type="button">Search</button>
-            </form>
-        </section>
-        <section class="results">
-            @for (housingLocation of housingLocationList; track $index) {
-                <app-housing-location [housingLocation]="housingLocation" />
-            }
-        </section>
-    `,
+    templateUrl: './home.html',
     styleUrls: ['./home.css'],
 })
 export class Home {
     housingLocationList: IHousingLocation[] = [];
-    housingServer: Housing = inject(Housing);
+    housingService: Housing = inject(Housing);
+    changeDetectorRef = inject(ChangeDetectorRef);
+    filteredLocationList: IHousingLocation[] = [];
 
     constructor() {
-        this.housingLocationList = this.housingServer?.getAllHousingLocations();
+        this.housingService
+            .getAllHousingLocations()
+            .then((housingLocationList: IHousingLocation[]) => {
+                this.housingLocationList = housingLocationList;
+                this.filteredLocationList = housingLocationList;
+                this.changeDetectorRef.markForCheck();
+            });
+    }
+
+    filterResults(value: string) {
+        if (!value) {
+            this.filteredLocationList = this.housingLocationList;
+            return;
+        }
+
+        this.filteredLocationList = this.housingLocationList.filter(
+            (housingLocation) =>
+                housingLocation?.city
+                    .toLowerCase()
+                    .includes(value.toLowerCase()),
+        );
     }
 }
