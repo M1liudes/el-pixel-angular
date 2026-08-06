@@ -1,12 +1,27 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 
 @Component({
     selector: 'app-root',
     imports: [RouterOutlet],
-    templateUrl: './app.html',
-    styleUrl: './app.css',
+    template: `
+        <main>
+            <header class="brand-name">
+                <img
+                    class="brand-logo"
+                    src="/logo.svg"
+                    alt="logo"
+                    aria-hidden="true"
+                    style="width: 200px;"
+                />
+            </header>
+            <section class="content">
+                <router-outlet></router-outlet>
+            </section>
+        </main>
+    `,
+    styleUrls: ['./app.css'],
 })
 export class App {
-    protected readonly title = signal('el-pixel-angular');
+    title = 'homes';
 }
