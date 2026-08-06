@@ -115,4 +115,8 @@ export class Housing {
     getHousingLocationById(id: number): IHousingLocation | undefined {
         return this.housingLocationList.find((value) => value.id === id);
     }
+
+    submitApplication(firstName: string, lastName: string, email: string) {
+        console.log(firstName, lastName, email);
+    }
 }
